@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>Agriculture Quiz</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+<div class="logo"><a href="index.html" class="logo-link">Future Farming</a></div>
+<ul>...</ul>
+</nav>
+
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="importance.html">Importance</a></li>
+<li><a href="traditional-farming.html">Traditional Farming</a></li>
+<li><a href="challenges.html">Challenges</a></li>
+<li><a href="hydroponics.html">Hydroponics</a></li>
+<li><a href="aquaponics.html">Aquaponics</a></li>
+<li><a href="aeroponics.html">Aeroponics</a></li>
+<li><a href="future.html">Future</a></li>
+<li><a href="quiz.html">Quiz</a></li>
+<li><a href="bibliography.html">Bibliography</a></li>
+<li><a href="model.html">Model</a></li>
+</ul>
+
+<div class="content">
+
+<h1>Advanced Agriculture Knowledge Quiz</h1>
+
+<div id="quiz"></div>
+
+<p id="result"></p>
+
+</div>
+
+<script>
+
+const quizData = [
+{
+q:"What is the main advantage of hydroponics?",
+a:["Uses more land","Uses soil","Uses less water","Requires pesticides"],
+c:2
+},
+{
+q:"What does aquaponics combine?",
+a:["Soil and chemicals","Fish farming and plant farming","Only plants","Only water systems"],
+c:1
+},
+{
+q:"What is aeroponics based on?",
+a:["Soil growth","Air-based root misting","River farming","Dry farming only"],
+c:1
+},
+{
+q:"Which system uses the least water?",
+a:["Traditional farming","Hydroponics","Aeroponics","All equal"],
+c:2
+},
+{
+q:"Why is climate change a problem for agriculture?",
+a:["Improves soil","Increases rainfall stability","Creates unpredictable conditions","Removes pests"],
+c:2
+},
+{
+q:"What is a major issue with monoculture farming?",
+a:["Increases biodiversity","Reduces pest risk","Increases disease spread","Improves soil forever"],
+c:2
+}
+];
+
+let score=0;
+
+const quiz=document.getElementById("quiz");
+
+quizData.forEach((item,i)=>{
+let box=document.createElement("div");
+box.className="content";
+
+let html="<h3>"+item.q+"</h3>";
+
+item.a.forEach((ans,idx)=>{
+html+=`<button onclick="check(this,${idx},${item.c})">${ans}</button>`;
+});
+
+box.innerHTML=html;
+quiz.appendChild(box);
+});
+
+function check(btn,sel,correct){
+
+let buttons=btn.parentElement.querySelectorAll("button");
+buttons.forEach(b=>b.disabled=true);
+
+if(sel===correct){
+btn.style.background="lightgreen";
+score++;
+}else{
+btn.style.background="salmon";
+buttons[correct].style.background="lightgreen";
+}
+
+document.getElementById("result").innerText=
+"Score: "+score+" / "+quizData.length;
+}
+
+</script>
+
+</body>
+</html>
